@@ -1,154 +1,195 @@
 
-// Identifica o conteúdo selecionado na URL
+const tituloDesafio = document.querySelector("#titulo-desafio");
+const contextoDesafio = document.querySelector("#contexto-desafio");
+const progresso = document.querySelector("#progresso");
+const enunciado = document.querySelector("#enunciado");
+const alternativas = document.querySelector("#alternativas");
+const feedback = document.querySelector("#feedback");
+const confirmar = document.querySelector("#confirmar");
+const proxima = document.querySelector("#proxima");
+
 const parametros = new URLSearchParams(window.location.search);
-const id = parametros.get("id");
+const desafioId = parametros.get("desafio");
+const ano = parametros.get("ano");
+const disciplina = parametros.get("disciplina");
 
-// Banco de perguntas
+let questoes = [];
+let indiceAtual = 0;
+let respostaSelecionada = null;
 
+// Carregar os dados do desafio
+async function carregarDesafio() {
+    try {
+        const resposta = await fetch(
+            `/api/desafios?ano=${ano}&disciplina=${disciplina}`
+        );
 
-// Seleciona as perguntas do conteúdo
-const lista = perguntas[id];
+        if (!resposta.ok) {
+            throw new Error("Erro ao carregar o desafio.");
+        }
 
-if (!lista || lista.length === 0) {
-    document.getElementById("enunciado").textContent =
-        "Nenhuma pergunta cadastrada para este conteúdo.";
+        const desafios = await resposta.json();
 
-    document.getElementById("alternativas").innerHTML = "";
+        const desafio = desafios.find(
+            item => String(item.id) === desafioId
+        );
 
-    throw new Error("Questionário não encontrado: " + id);
+        if (!desafio) {
+            throw new Error("Desafio não encontrado.");
+        }
+
+        tituloDesafio.textContent = desafio.titulo;
+        contextoDesafio.textContent = desafio.contexto;
+
+        await carregarQuestoes();
+
+    } catch (erro) {
+        console.error(erro);
+        tituloDesafio.textContent = "Não foi possível carregar o desafio.";
+    }
 }
 
-let indiceAtual = 0;
-let pontuacao = 0;
-let respondida = false;
+// Carregar as questões
+async function carregarQuestoes() {
+    try {
+        const resposta = await fetch(
+            `/api/desafios/${desafioId}/questoes`
+        );
 
-const progresso = document.getElementById("progresso");
-const enunciado = document.getElementById("enunciado");
-const alternativas = document.getElementById("alternativas");
-const feedback = document.getElementById("feedback");
-const botaoProximo = document.getElementById("proximo");
-const resultado = document.getElementById("resultado");
+        if (!resposta.ok) {
+            throw new Error("Erro ao carregar questões.");
+        }
 
-function mostrarPergunta() {
-    const pergunta = lista[indiceAtual];
-    respondida = false;
+        questoes = await resposta.json();
+
+        if (questoes.length === 0) {
+            enunciado.textContent = "Este desafio ainda não possui questões.";
+            return;
+        }
+
+        mostrarQuestao();
+
+    } catch (erro) {
+        console.error(erro);
+        enunciado.textContent = "Não foi possível carregar as questões.";
+    }
+}
+
+// Exibir a questão atual
+function mostrarQuestao() {
+    const questao = questoes[indiceAtual];
+
+    respostaSelecionada = null;
+    feedback.textContent = "";
+    alternativas.innerHTML = "";
 
     progresso.textContent =
-        `Pergunta ${indiceAtual + 1} de ${lista.length}`;
+        `Questão ${indiceAtual + 1} de ${questoes.length}`;
 
-    enunciado.textContent = pergunta.enunciado;
-    alternativas.innerHTML = "";
-    feedback.textContent = "";
-    botaoProximo.hidden = true;
-    resultado.hidden = true;
+    enunciado.textContent = questao.enunciado;
 
-    pergunta.alternativas.forEach((alternativa, indice) => {
-        const botao = document.createElement("button");
+    questao.alternativas.forEach((alternativa) => {
+        const label = document.createElement("label");
+        const radio = document.createElement("input");
 
-        botao.textContent = alternativa;
-        botao.type = "button";
+        radio.type = "radio";
+        radio.name = "resposta";
+        radio.value = alternativa.id;
 
-       botao.addEventListener("click", () => {
-            verificarResposta(indice);
+        radio.addEventListener("change", () => {
+            respostaSelecionada = alternativa.id;
         });
 
-        alternativas.appendChild(botao);
-    });
-}
+        label.appendChild(radio);
+        label.appendChild(
+            document.createTextNode(" " + alternativa.texto)
+        );
 
-function verificarResposta(indiceEscolhido) {
-    if (respondida){
-        return
-    };
-
-    respondida = true;
-
-    const pergunta = lista[indiceAtual];
-    const botoes = alternativas.querySelectorAll("button");
-
-    botoes.forEach((botao) => {
-        botao.disabled = true;
+        alternativas.appendChild(label);
+        alternativas.appendChild(document.createElement("br"));
     });
 
-    
-
-    if (indiceEscolhido === pergunta.respostaCorreta) {
-        pontuacao++;
-        adicionarPontos(10);
-
-        feedback.textContent =
-            `Muito bem! Resposta correta. ${pergunta.explicacao}`;
-    } else {
-        feedback.textContent =
-            `Não foi dessa vez. ${pergunta.explicacao}`;
-    }
-
-    botaoProximo.hidden = false;
-
-    if (indiceAtual === lista.length - 1) {
-        botaoProximo.textContent = "Ver resultado";
-    } else {
-        botaoProximo.textContent = "Próxima pergunta";
-    }
+    confirmar.hidden = false;
+    proxima.hidden = true;
 }
 
-botaoProximo.addEventListener("click", () => {
-    if (!respondida) {
+// Confirmar seleção
+
+// Confirmar e corrigir resposta
+confirmar.addEventListener("click", async () => {
+    if (!respostaSelecionada) {
+        feedback.textContent = "Selecione uma alternativa.";
         return;
     }
 
-    if (indiceAtual < lista.length - 1) {
+    try {
+        confirmar.disabled = true;
+        feedback.textContent = "Corrigindo resposta...";
+
+        const resposta = await fetch(
+            `/api/questoes/${questoes[indiceAtual].id}/responder`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    resposta: respostaSelecionada
+                })
+            }
+        );
+
+        if (!resposta.ok) {
+            throw new Error("Não foi possível corrigir a resposta.");
+        }
+
+        const resultado = await resposta.json();
+
+        feedback.textContent =
+            `${resultado.mensagem} ${resultado.explicacao} Pontos: ${resultado.pontos}`;
+
+        // Impedir alteração da resposta após a correção
+        document.querySelectorAll('input[name="resposta"]')
+            .forEach((radio) => {
+                radio.disabled = true;
+            });
+
+        confirmar.hidden = true;
+
+        if (indiceAtual < questoes.length - 1) {
+            proxima.textContent = "Próxima questão";
+        } else {
+            proxima.textContent = "Finalizar desafio";
+        }
+
+        proxima.hidden = false;
+
+    } catch (erro) {
+        console.error(erro);
+        feedback.textContent = "Erro ao corrigir sua resposta.";
+        confirmar.disabled = false;
+    }
+});
+
+
+// Avançar para a próxima questão
+proxima.addEventListener("click", () => {
+    if (indiceAtual < questoes.length - 1) {
         indiceAtual++;
-        mostrarPergunta();
+        proxima.textContent = "Próxima questão";
+        mostrarQuestao();
     } else {
-        mostrarResultado();
+        enunciado.textContent = "Você chegou ao final do desafio!";
+        alternativas.innerHTML = "";
+        progresso.textContent = "Desafio concluído";
+        confirmar.hidden = true;
+        proxima.hidden = true;
     }
 });
 
-function mostrarResultado() {
-    progresso.hidden = true;
-    enunciado.hidden = true;
-    alternativas.hidden = true;
-    feedback.hidden = true;
-    botaoProximo.hidden = true;
-
-    resultado.hidden = false;
-
-    const percentual = Math.round(
-        (pontuacao / lista.length) * 100
-    );
-
-    document.getElementById("pontuacao-final").textContent =
-        `Você acertou ${pontuacao} de ${lista.length} perguntas!`;
-
-    document.getElementById("porcentagem").textContent =
-        `Seu desempenho: ${percentual}%`;
-
-    let mensagem;
-
-    if (percentual === 100) {
-        mensagem = "Excelente! Você acertou todas as perguntas!";
-    } else if (percentual >= 60) {
-        mensagem = "Muito bem! Continue praticando!";
-    } else {
-        mensagem = "Continue estudando! Você pode tentar novamente.";
-    }
-
-    document.getElementById("mensagem-resultado").textContent =
-        mensagem;
+// Inicializar
+if (desafioId && ano && disciplina) {
+    carregarDesafio();
+} else {
+    tituloDesafio.textContent = "Informações do desafio não encontradas.";
 }
-
-document.getElementById("tentar-novamente")
-    .addEventListener("click", () => {
-        indiceAtual = 0;
-        pontuacao = 0;
-
-        progresso.hidden = false;
-        enunciado.hidden = false;
-        alternativas.hidden = false;
-        feedback.hidden = false;
-
-        mostrarPergunta();
-});
-mostrarPergunta();
-

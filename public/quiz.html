@@ -1,68 +1,55 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quiz | Desafio do Saber</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
 
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/quiz.js" defer></script>
+</head>
 <body>
 
     <header class="cabecalho">
-        <a href="index.html" class="logo">Desafio do Saber</a>
+        <a class="logo" href="index.html">Desafio do Saber</a>
 
         <nav>
             <a href="index.html">Início</a>
-            <a href="matematica.html">Matemática</a>
         </nav>
     </header>
 
-    <main class="disciplinas">
-        <h1>Desafio de Matemática</h1>
+    <main>
+        <section class="disciplinas">
 
-        <section class="card">
-            <p id="progresso">Pergunta 1</p>
+            <h1 id="titulo-desafio">Carregando desafio...</h1>
 
-            <h2 id="enunciado">Carregando pergunta...</h2>
+            <p id="contexto-desafio"></p>
 
-            <div id="alternativas"></div>
+            <div id="area-quiz">
+                <p id="progresso"></p>
 
-            <p id="feedback" aria-live="polite"></p>
+                <h2 id="enunciado"></h2>
 
-            <button id="proximo" type="button" hidden>
-                Próxima pergunta
-            </button>
+                <div id="alternativas"></div>
 
-            <div id="resultado" hidden>
-                <h2>Desafio concluído!</h2>
+                <p id="feedback"></p>
 
-                <p id="pontuacao-final"></p>
-
-                <p id="porcentagem"></p>
-
-                <p id="mensagem-resultado"></p>
-
-                <button id="tentar-novamente" type="button">
-                    Tentar novamente
+                <button id="confirmar" class="botao" type="button">
+                    Confirmar resposta
                 </button>
 
-                <a href="matematica.html" class="botao">
-                    Voltar aos conteúdos
-                </a>
+                <button id="proxima" class="botao" type="button" hidden>
+                    Próxima questão
+                </button>
             </div>
+
         </section>
     </main>
 
     <footer>
-        <p>Desafio do Saber — Aprender pode ser divertido!</p>
+        <p>&copy; 2026 Desafio do Saber</p>
     </footer>
-
-    <script src="js/perguntas.js"></script>
-    <script src="js/pontuacao.js"></script>
-    <script src="js/quiz.js"></script>
 
 </body>
 </html>
