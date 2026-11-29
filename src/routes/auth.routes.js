@@ -59,4 +59,72 @@ router.post("/cadastro", async (req, res) => {
     }
 });
 
+
+// Login de estudantes
+router.post("/login", async (req, res) => {
+    try {
+        const { email, senha } = req.body;
+
+        if (!email || !senha) {
+            return res.status(400).json({
+                mensagem: "Informe o e-mail e a senha."
+            });
+        }
+
+        const emailNormalizado = email.trim().toLowerCase();
+
+        const resultado = await pool.query(
+            "SELECT id, nome, email, senha_hash, perfil FROM usuarios WHERE email = $1",
+            [emailNormalizado]
+        );
+
+        if (resultado.rows.length === 0) {
+            return res.status(401).json({
+                mensagem: "E-mail ou senha incorretos."
+            });
+        }
+
+        const usuario = resultado.rows[0];
+
+        const senhaCorreta = await bcrypt.compare(
+            senha,
+            usuario.senha_hash
+        );
+
+        if (!senhaCorreta) {
+            return res.status(401).json({
+                mensagem: "E-mail ou senha incorretos."
+            });
+        }
+
+        const token = jwt.sign(
+            {
+                id: usuario.id,
+                perfil: usuario.perfil
+            },
+            process.env.JWT_SECRET,
+            { expiresIn: "2h" }
+        );
+
+        return res.json({
+            mensagem: "Login realizado com sucesso!",
+            token,
+            usuario: {
+                id: usuario.id,
+                nome: usuario.nome,
+                email: usuario.email,
+                perfil: usuario.perfil
+            }
+        });
+
+    } catch (erro) {
+        console.error("Erro no login:", erro.message);
+
+        return res.status(500).json({
+            mensagem: "Não foi possível realizar o login."
+        });
+    }
+});
+
+
 export default router;

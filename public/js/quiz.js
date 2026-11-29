@@ -12,6 +12,11 @@ const parametros = new URLSearchParams(window.location.search);
 const desafioId = parametros.get("desafio");
 const ano = parametros.get("ano");
 const disciplina = parametros.get("disciplina");
+const token = localStorage.getItem("token");
+
+if (!token) {
+    window.location.href = "login.html";
+}
 
 let questoes = [];
 let indiceAtual = 0;
@@ -21,7 +26,12 @@ let respostaSelecionada = null;
 async function carregarDesafio() {
     try {
         const resposta = await fetch(
-            `/api/desafios?ano=${ano}&disciplina=${disciplina}`
+            `/api/desafios?ano=${ano}&disciplina=${disciplina}`,
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
         );
 
         if (!resposta.ok) {
@@ -53,7 +63,12 @@ async function carregarDesafio() {
 async function carregarQuestoes() {
     try {
         const resposta = await fetch(
-            `/api/desafios/${desafioId}/questoes`
+            `/api/desafios/${desafioId}/questoes`,
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
         );
 
         if (!resposta.ok) {
@@ -131,7 +146,8 @@ confirmar.addEventListener("click", async () => {
             {
                 method: "POST",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`
                 },
                 body: JSON.stringify({
                     resposta: respostaSelecionada

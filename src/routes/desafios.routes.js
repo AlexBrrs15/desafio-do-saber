@@ -1,11 +1,13 @@
 
 import express from "express";
 import pool from "../config/database.js";
+import autenticar from "../middleware/auth.middleware.js";
+
 
 const router = express.Router();
 
 // Consultar desafios por ano escolar e disciplina
-router.get("/desafios", async (req, res) => {
+router.get("/desafios", autenticar, async (req, res) => {
     try {
         const { ano, disciplina } = req.query;
 
@@ -47,7 +49,7 @@ router.get("/desafios", async (req, res) => {
 
 
 // Consultar questões de um desafio
-router.get("/desafios/:id/questoes", async (req, res) => {
+router.get("/desafios/:id/questoes", autenticar, async (req, res) => {
     try {
         const { id } = req.params;
 
@@ -75,7 +77,7 @@ router.get("/desafios/:id/questoes", async (req, res) => {
 });
 
 // Corrigir resposta de uma questão
-router.post("/questoes/:id/responder", async (req, res) => {
+router.post("/questoes/:id/responder", autenticar, async (req, res) => {
     try {
         const { id } = req.params;
         const { resposta } = req.body;

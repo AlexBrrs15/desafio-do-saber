@@ -6,6 +6,8 @@ import { fileURLToPath } from "url";
 import pool from "./src/config/database.js";
 import cadastrosRoutes from "./src/routes/cadastros.routes.js";
 import desafiosRoutes from "./src/routes/desafios.routes.js";
+import authRoutes from "./src/routes/auth.routes.js";
+
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -16,6 +18,7 @@ const __dirname = path.dirname(__filename);
 app.use(express.json());
 app.use("/api", cadastrosRoutes);
 app.use("/api", desafiosRoutes);
+app.use("/api/auth", authRoutes);
 
 app.use(express.static(path.join(__dirname, "public")));
 

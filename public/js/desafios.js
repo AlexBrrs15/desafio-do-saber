@@ -18,8 +18,20 @@ async function carregarDesafios() {
             return;
         }
 
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+            window.location.href = "login.html";
+            return;
+        }
+
         const resposta = await fetch(
-            `/api/desafios?ano=${ano}&disciplina=${disciplina}`
+            `/api/desafios?ano=${ano}&disciplina=${disciplina}`,
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
         );
 
         if (!resposta.ok) {
