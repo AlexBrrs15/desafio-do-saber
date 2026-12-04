@@ -21,6 +21,31 @@ if (!token) {
 let questoes = [];
 let indiceAtual = 0;
 let respostaSelecionada = null;
+let tentativaId = null;
+
+
+async function iniciarTentativa() {
+    const resposta = await fetch(
+        `/api/desafios/${desafioId}/iniciar`,
+        {
+            method: "POST",
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        }
+    );
+
+    const dados = await resposta.json();
+
+    if (!resposta.ok) {
+        throw new Error(
+            dados.mensagem || "Não foi possível iniciar a tentativa."
+        );
+    }
+
+    tentativaId = dados.tentativaId;
+}
+
 
 // Carregar os dados do desafio
 async function carregarDesafio() {
@@ -50,6 +75,8 @@ async function carregarDesafio() {
 
         tituloDesafio.textContent = desafio.titulo;
         contextoDesafio.textContent = desafio.contexto;
+
+        await iniciarTentativa();
 
         await carregarQuestoes();
 
@@ -125,6 +152,7 @@ function mostrarQuestao() {
     });
 
     confirmar.hidden = false;
+    confirmar.hidden = false;
     proxima.hidden = true;
 }
 
@@ -150,7 +178,8 @@ confirmar.addEventListener("click", async () => {
                     Authorization: `Bearer ${token}`
                 },
                 body: JSON.stringify({
-                    resposta: respostaSelecionada
+                    resposta: respostaSelecionada,
+                    tentativaId: tentativaId
                 })
             }
         );

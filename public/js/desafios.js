@@ -12,16 +12,16 @@ const disciplina = parametros.get("disciplina");
 // Carregar os desafios da API
 async function carregarDesafios() {
     try {
-        if (!ano || !disciplina) {
-            listaDesafios.textContent =
-                "Selecione um ano escolar e uma disciplina.";
-            return;
-        }
-
-        const token = localStorage.getItem("token");
+         const token = localStorage.getItem("token");
 
         if (!token) {
             window.location.href = "login.html";
+            return;
+        }
+
+        if (!ano || !disciplina) {
+            listaDesafios.textContent =
+                "Selecione um ano escolar e uma disciplina.";
             return;
         }
 
