@@ -46,6 +46,29 @@ async function iniciarTentativa() {
     tentativaId = dados.tentativaId;
 }
 
+// Finalizar tentativa no banco de dados
+async function finalizarTentativa() {
+    const resposta = await fetch(
+        `/api/tentativas/${tentativaId}/finalizar`,
+        {
+            method: "POST",
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        }
+    );
+
+    const dados = await resposta.json();
+
+    if (!resposta.ok) {
+        throw new Error(
+            dados.mensagem || "Não foi possível finalizar o desafio."
+        );
+    }
+
+    return dados;
+}
+
 
 // Carregar os dados do desafio
 async function carregarDesafio() {
@@ -121,7 +144,7 @@ async function carregarQuestoes() {
 function mostrarQuestao() {
     const questao = questoes[indiceAtual];
 
-    respostaSelecionada = null;
+    confirmar.disabled = false;
     feedback.textContent = "";
     alternativas.innerHTML = "";
 
@@ -217,18 +240,37 @@ confirmar.addEventListener("click", async () => {
 });
 
 
-// Avançar para a próxima questão
-proxima.addEventListener("click", () => {
+// Avançar ou finalizar o desafio
+proxima.addEventListener("click", async () => {
     if (indiceAtual < questoes.length - 1) {
         indiceAtual++;
         proxima.textContent = "Próxima questão";
         mostrarQuestao();
     } else {
-        enunciado.textContent = "Você chegou ao final do desafio!";
-        alternativas.innerHTML = "";
-        progresso.textContent = "Desafio concluído";
-        confirmar.hidden = true;
-        proxima.hidden = true;
+        try {
+            proxima.disabled = true;
+            proxima.textContent = "Finalizando...";
+
+            const resultado = await finalizarTentativa();
+
+            enunciado.textContent =
+                "Você chegou ao final do desafio!";
+
+            alternativas.innerHTML = "";
+            progresso.textContent = "Desafio concluído";
+
+            feedback.textContent =
+                `Você conquistou ${resultado.pontosObtidos} de ${resultado.pontuacao} pontos!`;
+
+            confirmar.hidden = true;
+            proxima.hidden = true;
+
+        } catch (erro) {
+            console.error(erro);
+            feedback.textContent = erro.message;
+            proxima.disabled = false;
+            proxima.textContent = "Tentar finalizar novamente";
+        }
     }
 });
 

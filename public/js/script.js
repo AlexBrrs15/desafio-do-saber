@@ -92,3 +92,12 @@ selecaoAno.addEventListener("change", () => {
 
 // Inicializar página
 carregarAnosEscolares();
+
+// Encerrar sessão do estudante
+const botaoSair = document.querySelector("#botao-sair");
+
+botaoSair.addEventListener("click", () => {
+    localStorage.removeItem("token");
+
+    window.location.href = "login.html";
+});
