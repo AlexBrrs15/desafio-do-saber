@@ -142,6 +142,7 @@ async function carregarQuestoes() {
 
 // Exibir a questão atual
 function mostrarQuestao() {
+    respostaSelecionada = null;
     const questao = questoes[indiceAtual];
 
     confirmar.disabled = false;
@@ -174,7 +175,6 @@ function mostrarQuestao() {
         alternativas.appendChild(document.createElement("br"));
     });
 
-    confirmar.hidden = false;
     confirmar.hidden = false;
     proxima.hidden = true;
 }

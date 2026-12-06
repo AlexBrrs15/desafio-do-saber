@@ -30,6 +30,9 @@ formulario.addEventListener("submit", async (event) => {
 
         localStorage.setItem("token", dados.token);
 
+        // Salvar o perfil do usuário
+        localStorage.setItem("perfil", dados.usuario.perfil);
+
         mensagem.textContent = "Login realizado com sucesso!";
 
         window.location.href = "index.html";

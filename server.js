@@ -7,6 +7,7 @@ import pool from "./src/config/database.js";
 import cadastrosRoutes from "./src/routes/cadastros.routes.js";
 import desafiosRoutes from "./src/routes/desafios.routes.js";
 import authRoutes from "./src/routes/auth.routes.js";
+import adminRoutes from "./src/routes/admin.routes.js";
 
 
 const app = express();
@@ -18,6 +19,7 @@ const __dirname = path.dirname(__filename);
 app.use(express.json());
 app.use("/api", cadastrosRoutes);
 app.use("/api", desafiosRoutes);
+app.use("/api", adminRoutes);
 app.use("/api/auth", authRoutes);
 
 app.use(express.static(path.join(__dirname, "public")));

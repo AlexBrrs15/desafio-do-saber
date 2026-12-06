@@ -8,6 +8,13 @@ formulario.addEventListener("submit", async (event) => {
     const nome = document.querySelector("#nome").value.trim();
     const email = document.querySelector("#email").value.trim();
     const senha = document.querySelector("#senha").value;
+    const confirmarSenha = document.querySelector("#confirmar-senha").value;
+
+    // Verificar se as senhas são iguais
+    if (senha !== confirmarSenha) {
+        mensagem.textContent = "As senhas não coincidem.";
+        return;
+    }
 
     try {
         mensagem.textContent = "Realizando cadastro...";

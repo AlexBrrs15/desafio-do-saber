@@ -93,11 +93,19 @@ selecaoAno.addEventListener("change", () => {
 // Inicializar página
 carregarAnosEscolares();
 
-// Encerrar sessão do estudante
+// Exibir link de administração somente para administradores
+const linkAdministracao = document.querySelector("#link-administracao");
+
+if (localStorage.getItem("perfil") === "administrador") {
+    linkAdministracao.hidden = false;
+}
+
+// Encerrar sessão
 const botaoSair = document.querySelector("#botao-sair");
 
 botaoSair.addEventListener("click", () => {
     localStorage.removeItem("token");
+    localStorage.removeItem("perfil");
 
     window.location.href = "login.html";
 });
