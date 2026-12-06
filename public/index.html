@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Plataforma educativa Desafio do Saber">
+    <meta name="description" content="Desafio do Saber: aprenda e divirta-se com desafios educativos.">
 
     <title>Desafio do Saber</title>
 
@@ -16,85 +16,130 @@
 <body>
 
     <header class="cabecalho">
-        <a class="logo" href="index.html">Desafio do Saber</a>
+        <a class="logo" href="index.html">
+            <span class="logo-icone">📚</span>
+            Desafio do Saber
+        </a>
 
         <nav>
             <a href="#inicio">Início</a>
-            <a href="#disciplinas">Disciplinas</a>
+            <a href="#disciplinas">Desafios</a>
             <a href="#sobre">Sobre</a>
             <a href="historico.html">Meu histórico</a>
+
             <a href="admin.html" id="link-administracao" hidden>
                 Administração
             </a>
+
             <button type="button" id="botao-sair">Sair</button>
         </nav>
     </header>
 
     <main>
 
+        <!-- APRESENTAÇÃO -->
         <section class="apresentacao" id="inicio">
+
             <div class="apresentacao-conteudo">
 
-                <p class="destaque">Aprender pode ser divertido!</p>
+                <span class="etiqueta-inicio">
+                    ⭐ Um mundo de descobertas!
+                </span>
 
-                <h1>Estude, pratique e supere desafios</h1>
+                <h1>
+                    Aprender é uma aventura.
+                    <span>Vamos começar?</span>
+                </h1>
 
                 <p>
-                    Explore conteúdos educativos, responda a questões
-                    e acompanhe seu progresso no Desafio do Saber.
+                    Prepare-se para enfrentar desafios, testar seus
+                    conhecimentos e descobrir coisas novas.
+                    Cada atividade é uma oportunidade de aprender!
                 </p>
 
                 <a class="botao" href="#disciplinas">
-                    Começar a estudar
+                    Começar minha jornada 🚀
                 </a>
 
             </div>
+
+            <div class="apresentacao-ilustracao">
+                <div class="mascote">
+                    <span>🦉</span>
+                </div>
+
+                <div class="mensagem-mascote">
+                    <strong>Olá, pequeno explorador!</strong>
+                    <p>Está preparado para aprender?</p>
+                </div>
+            </div>
+
         </section>
 
-        
+        <!-- SELEÇÃO DE ANO E DISCIPLINAS -->
         <section class="disciplinas" id="disciplinas">
 
-            <h2>Comece sua jornada!</h2>
-
-            <p>Primeiro, selecione seu ano escolar.</p>
+            <div class="titulo-secao">
+                <span>🎯 SUA JORNADA</span>
+                <h2>Por onde vamos começar?</h2>
+                <p>Escolha seu ano escolar para encontrar seus desafios.</p>
+            </div>
 
             <div class="selecao-ano">
-                <label for="ano-escolar">Ano escolar:</label>
+
+                <label for="ano-escolar">
+                    📖 Selecione seu ano:
+                </label>
 
                 <select id="ano-escolar">
                     <option value="">Selecione seu ano</option>
                 </select>
+
             </div>
 
             <div id="area-disciplinas" hidden>
 
-                <h2>Agora escolha uma disciplina</h2>
+                <div class="titulo-secao">
+                    <h2>Escolha sua aventura!</h2>
+                    <p>Selecione uma disciplina e comece a explorar.</p>
+                </div>
 
                 <div
-                    class="grade-disciplinas"
+                    class="grade-cards grade-disciplinas"
                     id="grade-disciplinas">
+
                     <p>Selecione uma disciplina.</p>
+
                 </div>
 
             </div>
 
         </section>
 
-
+        <!-- SOBRE -->
         <section class="sobre" id="sobre">
 
-            <h2>Sobre a plataforma</h2>
+            <div class="sobre-icone">🌟</div>
 
-            <p>
-                O Desafio do Saber reúne conteúdos de estudo e
-                questões educativas em uma experiência interativa.
-            </p>
+            <div>
+                <span class="etiqueta-sobre">APRENDER BRINCANDO</span>
+
+                <h2>Conhecimento é uma grande aventura!</h2>
+
+                <p>
+                    O Desafio do Saber é uma plataforma educativa
+                    que apresenta desafios e questões interativas
+                    para apoiar a aprendizagem dos estudantes
+                    dos anos iniciais do Ensino Fundamental.
+                </p>
+            </div>
 
         </section>
 
     </main>
 
     <footer>
+        <p>📚 Desafio do Saber — Aprender, descobrir e evoluir!</p>
         <p>&copy; 2026 Desafio do Saber</p>
     </footer>
 

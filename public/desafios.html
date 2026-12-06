@@ -4,16 +4,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Desafios educativos do Desafio do Saber">
+
+    <meta name="description" content="Escolha seus desafios educativos no Desafio do Saber">
+
     <title>Desafios | Desafio do Saber</title>
 
     <link rel="stylesheet" href="css/style.css">
     <script src="js/desafios.js" defer></script>
 </head>
+
 <body>
 
     <header class="cabecalho">
-        <a class="logo" href="index.html">Desafio do Saber</a>
+        <a class="logo" href="index.html">
+            <span class="logo-icone">📚</span>
+            Desafio do Saber
+        </a>
 
         <nav>
             <a href="index.html">Início</a>
@@ -21,25 +27,52 @@
         </nav>
     </header>
 
-    <main>
-        <section class="disciplinas">
-            <h1 id="titulo-pagina">Desafios educativos</h1>
+    <main class="pagina-desafios">
+
+        <section class="cabecalho-desafios">
+
+            <span class="etiqueta-inicio">
+                ⭐ Sua próxima aventura começa aqui!
+            </span>
+
+            <h1 id="titulo-pagina">
+                Escolha seu desafio!
+            </h1>
 
             <p id="informacao-pagina">
-                Confira os desafios disponíveis para você.
+                Confira os desafios disponíveis e prepare-se
+                para testar seus conhecimentos.
             </p>
+
+            <div class="icone-desafios">
+                🧩 📚 🚀
+            </div>
+
+        </section>
+
+        <section class="secao-lista-desafios">
+
+            <div class="titulo-secao">
+                <h2>Vamos aprender brincando?</h2>
+                <p>Escolha uma atividade e mostre o que você sabe!</p>
+            </div>
 
             <div id="lista-desafios">
                 <p>Carregando desafios...</p>
             </div>
 
-            <a class="botao" href="index.html#disciplinas">
-                Voltar
-            </a>
+            <div class="voltar-desafios">
+                <a class="botao" href="index.html#disciplinas">
+                    ← Voltar às disciplinas
+                </a>
+            </div>
+
         </section>
+
     </main>
 
     <footer>
+        <p>📚 Desafio do Saber — Aprender, descobrir e evoluir!</p>
         <p>&copy; 2026 Desafio do Saber</p>
     </footer>
 

@@ -1,4 +1,22 @@
 
+/* =====================================
+   1. CONFIGURAÇÕES GLOBAIS
+===================================== */
+
+:root {
+    --azul: #3252e2;
+    --azul-escuro: #1e3a8a;
+    --azul-hover: #203bb5;
+    --texto: #1f2937;
+    --texto-secundario: #64748b;
+    --fundo: #f8fafc;
+    --branco: #ffffff;
+    --borda: #e2e8f0;
+    --verde: #15803d;
+    --amarelo: #b45309;
+    --gradiente: linear-gradient(120deg, #dbeafe, #ede9fe, #fef3c7);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -11,217 +29,226 @@ html {
 
 body {
     font-family: Arial, sans-serif;
-    color: #1f2937;
-    background-color: #f8fafc;
+    color: var(--texto);
+    background-color: var(--fundo);
     line-height: 1.6;
     overflow-x: hidden;
 }
+
+[hidden] {
+    display: none !important;
+}
+
+/* =====================================
+   2. COMPONENTES REUTILIZÁVEIS
+===================================== */
+
+/* Cabeçalho e navegação */
 
 .cabecalho {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
     gap: 20px;
     padding: 20px 8%;
-    background-color: #ffffff;
+    background-color: var(--branco);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
 }
 
 .logo {
-    color: #3252e2;
-    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--azul);
+    font-size: 1.4rem;
     font-weight: bold;
     text-decoration: none;
 }
 
-nav {
+.logo-icone {
+    font-size: 1.8rem;
+}
+
+.cabecalho nav {
     display: flex;
+    align-items: center;
+    flex-wrap: wrap;
     gap: 20px;
 }
 
 nav a {
     color: #374151;
+    font-weight: 600;
     text-decoration: none;
+    transition: color 0.2s ease;
 }
 
 nav a:hover {
-    color: #3252e2;
+    color: var(--azul);
 }
 
-.apresentacao {
-    padding: 90px 8%;
-    background: linear-gradient(135deg, #dbeafe, #eff6ff);
-}
-
-.apresentacao-conteudo {
-    max-width: 700px;
-}
-
-.destaque {
-    color: #3252e2;
-    font-weight: bold;
-}
-
-h1 {
-    margin: 12px 0;
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    line-height: 1.2;
-}
-
-.apresentacao-conteudo > p:not(.destaque) {
-    margin-bottom: 25px;
-}
+/* Botões */
 
 .botao,
-.card button {
+.card button,
+nav button {
     display: inline-block;
     padding: 12px 20px;
     border: none;
     border-radius: 8px;
-    background-color: #3252e2;
-    color: white;
+    background-color: var(--azul);
+    color: var(--branco);
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: bold;
     text-decoration: none;
     cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
 .botao:hover,
-.card button:hover {
-    background-color: #030b31;
+.card button:hover,
+nav button:hover {
+    background-color: var(--azul-hover);
 }
 
-.disciplinas,
-.sobre {
-    padding: 60px 8%;
+/* Botão secundário */
+
+.botao-secundario {
+    background-color: var(--texto-secundario);
 }
 
-.disciplinas h2,
-.sobre h2 {
-    margin-bottom: 10px;
-    overflow-wrap: break-word;
+.botao-secundario:hover {
+    background-color: #475569;
 }
 
-.selecao-ano {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-top: 15px;
-    max-width: 350px;
-}
+/* Etiquetas */
 
-.selecao-ano label {
+.etiqueta-inicio,
+.etiqueta-sobre {
+    display: inline-block;
+    padding: 7px 15px;
+    border-radius: 30px;
+    background-color: var(--branco);
+    color: var(--azul);
+    font-size: 0.9rem;
     font-weight: bold;
 }
 
-.selecao-ano select {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
-    background-color: white;
-    color: #1f2937;
-    font-size: 1rem;
+/* Títulos de seção */
+
+.titulo-secao {
+    margin-bottom: 25px;
+    text-align: center;
 }
 
-.selecao-ano select:focus {
-    outline: 2px solid #3252e2;
-    border-color: #3252e2;
+.titulo-secao > span {
+    color: var(--azul);
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 1px;
 }
 
-#area-disciplinas {
-    margin-top: 30px;
-    min-width: 0;
+.titulo-secao h2 {
+    margin: 8px 0;
+    color: var(--azul-escuro);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
 }
 
-.grade-disciplinas {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    margin-top: 25px;
-    width: 100%;
-    min-width: 0;
+.titulo-secao p {
+    color: var(--texto-secundario);
 }
+
+/* Cartões reutilizáveis */
 
 .card {
     min-width: 0;
     padding: 25px;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-    background-color: white;
+    border: 2px solid var(--borda);
+    border-radius: 18px;
+    background-color: var(--branco);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 22px rgba(50, 82, 226, 0.10);
 }
 
 .card h3 {
     margin-bottom: 10px;
+    color: var(--azul-escuro);
     overflow-wrap: break-word;
 }
 
 .card p {
-    margin-bottom: 20px;
+    margin-bottom: 18px;
+    color: var(--texto-secundario);
+    line-height: 1.7;
     overflow-wrap: break-word;
 }
 
-.sobre {
-    background-color: #ffffff;
+/* Grades reutilizáveis */
+
+.grade-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    width: 100%;
+    min-width: 0;
 }
+
+/* Rodapé */
 
 footer {
-    padding: 25px;
+    padding: 30px 15px;
+    background-color: var(--azul-escuro);
+    color: var(--branco);
     text-align: center;
-    background-color: #3252e2;
-    color: white;
 }
 
-@media (min-width: 769px) and (max-width: 1000px) {
-    .grade-disciplinas {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+footer p + p {
+    margin-top: 5px;
+    font-size: 0.9rem;
+    opacity: 0.85;
 }
+
+/* =====================================
+   3. RESPONSIVIDADE GLOBAL
+===================================== */
 
 @media (max-width: 768px) {
     .cabecalho {
         flex-direction: column;
     }
 
-    nav {
-        flex-wrap: wrap;
+    .cabecalho nav {
         justify-content: center;
     }
+}
 
-    .grade-disciplinas {
-        grid-template-columns: 1fr;
+@media (max-width: 480px) {
+    .cabecalho {
+        padding: 18px 5%;
+        gap: 15px;
     }
 
-    .apresentacao {
-        padding: 60px 6%;
+    .cabecalho nav {
+        gap: 12px;
     }
 
-    .disciplinas,
-    .sobre {
-        padding: 40px 6%;
+    nav a,
+    nav button {
+        font-size: 0.9rem;
     }
 
-    .disciplinas h2,
-    .sobre h2 {
-        font-size: 1.5rem;
+    nav button {
+        padding: 8px 12px;
     }
 }
 
-@media (max-width: 400px) {
-    .logo {
-        font-size: 1.15rem;
-    }
-
-    .disciplinas,
-    .sobre {
-        padding: 35px 5%;
-    }
-
-    .card {
-        padding: 20px;
-    }
-}
-
-[hidden] {
-    display: none !important;
-}
 
 /* Página Meu Histórico */
 
@@ -301,26 +328,6 @@ body:has(#lista-historico) main h2 {
 .status-andamento {
     color: #b45309;
     font-weight: bold;
-}
-
-@media (max-width: 480px) {
-    .cabecalho {
-        padding: 18px 5%;
-        gap: 15px;
-    }
-
-    nav {
-        gap: 12px;
-    }
-
-    nav a,
-    nav button {
-        font-size: 0.9rem;
-    }
-
-    nav button {
-        padding: 8px 12px;
-    }
 }
 
 /* Páginas de cadastro e login */
@@ -442,110 +449,569 @@ body:has(#lista-historico) main h2 {
     }
 }
 
-/* Página do quiz */
+
+
+/* =====================================
+   PÁGINA INICIAL
+===================================== */
+
+/* Apresentação principal */
+
+.apresentacao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    min-height: 440px;
+    background: var(--gradiente);
+}
+
+.apresentacao-conteudo {
+    max-width: 650px;
+}
+
+.apresentacao-conteudo h1 {
+    color: var(--azul-escuro);
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+}
+
+.apresentacao-conteudo h1 span {
+    display: block;
+    color: var(--azul);
+}
+
+.apresentacao-conteudo > p {
+    max-width: 570px;
+    color: #475569;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.apresentacao .botao {
+    padding: 15px 25px;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    box-shadow: 0 5px 12px rgba(50, 82, 226, 0.2);
+}
+
+.apresentacao .botao:hover {
+    transform: translateY(-3px);
+}
+
+/* Mascote */
+
+.apresentacao-ilustracao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    min-width: 220px;
+}
+
+.mascote {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background-color: var(--branco);
+    box-shadow: 0 10px 30px rgba(50, 82, 226, 0.12);
+}
+
+.mascote span {
+    font-size: 7rem;
+}
+
+.mensagem-mascote {
+    padding: 15px 20px;
+    border-radius: 15px;
+    background-color: var(--branco);
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.mensagem-mascote strong {
+    color: var(--azul);
+}
+
+.mensagem-mascote p {
+    margin-top: 4px;
+    color: var(--texto-secundario);
+}
+
+/* Seção de disciplinas */
+
+.disciplinas {
+    background-color: var(--fundo);
+}
+
+.selecao-ano {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 25px;
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    background-color: var(--branco);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.04);
+}
+
+.selecao-ano label {
+    color: var(--azul-escuro);
+    font-size: 1.05rem;
+}
+
+.selecao-ano select {
+    width: 100%;
+    margin-top: 10px;
+    padding: 15px;
+    border: 2px solid #dbeafe;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+#area-disciplinas {
+    margin-top: 45px;
+}
+
+/* Grade de disciplinas */
+
+.grade-disciplinas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Sobre a plataforma */
+
+.sobre {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    padding: 65px 12%;
+    background: linear-gradient(120deg, #ffffff, #eff6ff);
+}
+
+.sobre-icone {
+    font-size: 5rem;
+}
+
+.sobre > div:last-child {
+    max-width: 650px;
+}
+
+.sobre h2 {
+    margin-top: 12px;
+    color: var(--azul-escuro);
+    font-size: 1.8rem;
+}
+
+.sobre p {
+    color: var(--texto-secundario);
+    line-height: 1.8;
+}
+
+/* Responsividade da página inicial */
+
+@media (max-width: 768px) {
+    .apresentacao {
+        flex-direction: column;
+        text-align: center;
+        padding: 55px 6%;
+    }
+
+    .apresentacao-conteudo {
+        max-width: 100%;
+    }
+
+    .apresentacao-conteudo > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .apresentacao-ilustracao {
+        margin-top: 15px;
+    }
+
+    .mascote {
+        width: 150px;
+        height: 150px;
+    }
+
+    .mascote span {
+        font-size: 5.5rem;
+    }
+
+    .grade-disciplinas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sobre {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 500px) {
+    .apresentacao {
+        padding: 45px 5%;
+    }
+
+    .grade-disciplinas {
+        grid-template-columns: 1fr;
+    }
+
+    .selecao-ano {
+        padding: 20px;
+    }
+
+    .sobre-icone {
+        font-size: 4rem;
+    }
+}
+
+
+.cabecalho-desafios {
+    padding: 55px 8% 45px;
+    text-align: center;
+    background: linear-gradient(120deg, #dbeafe, #ede9fe, #fef3c7);
+}
+
+.cabecalho-desafios h1 {
+    margin: 18px 0 10px;
+    color: #1e3a8a;
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.cabecalho-desafios > p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #475569;
+    font-size: 1.1rem;
+}
+
+.icone-desafios {
+    margin-top: 20px;
+    font-size: 2.5rem;
+}
+
+.secao-lista-desafios {
+    padding: 45px 8% 60px;
+}
+
+.secao-lista-desafios .titulo-secao {
+    margin-bottom: 30px;
+}
+
+.secao-lista-desafios .titulo-secao h2 {
+    color: #1e3a8a;
+}
+
+#lista-desafios {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin: 25px 0;
+}
+
+#lista-desafios .card {
+    padding: 25px;
+    border: 2px solid #e2e8f0;
+    border-radius: 18px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#lista-desafios .card:hover {
+    transform: translateY(-5px);
+    border-color: #c7d2fe;
+    box-shadow: 0 10px 22px rgba(50, 82, 226, 0.10);
+}
+
+#lista-desafios .card h3 {
+    margin-bottom: 12px;
+    color: #1e3a8a;
+    font-size: 1.25rem;
+}
+
+#lista-desafios .card p {
+    margin-bottom: 18px;
+    color: #64748b;
+    line-height: 1.7;
+}
+
+#lista-desafios .card button {
+    padding: 12px 20px;
+    border-radius: 10px;
+    background-color: #3252e2;
+    font-weight: bold;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+#lista-desafios .card button:hover {
+    background-color: #203bb5;
+    transform: translateY(-2px);
+}
+
+.voltar-desafios {
+    margin-top: 35px;
+    text-align: center;
+}
+
+.voltar-desafios .botao {
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .cabecalho-desafios {
+        padding: 40px 5%;
+    }
+
+    .secao-lista-desafios {
+        padding: 35px 5%;
+    }
+
+    #lista-desafios {
+        grid-template-columns: 1fr;
+    }
+
+    #lista-desafios .card {
+        padding: 22px;
+    }
+}
+
+
+/* PÁGINA DO QUIZ */
+
+
+#alternativas label:focus-within {
+    outline: 2px solid #3252e2;
+    outline-offset: 2px;
+}
+.pagina-quiz {
+    min-height: 100vh;
+    background-color: #f8fafc;
+}
+
+.cabecalho-quiz {
+    padding: 45px 8% 35px;
+    text-align: center;
+    background: linear-gradient(120deg, #dbeafe, #ede9fe, #fef3c7);
+}
+
+.cabecalho-quiz h1 {
+    margin: 18px 0 12px;
+    color: #1e3a8a;
+    font-size: clamp(2rem, 5vw, 2.7rem);
+    overflow-wrap: break-word;
+}
+
+.cabecalho-quiz p {
+    max-width: 750px;
+    margin: 0 auto;
+    color: #475569;
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+.decoracao-quiz {
+    margin-top: 20px;
+    font-size: 2rem;
+}
+
+.secao-quiz {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+}
+
 #area-quiz {
     width: 100%;
-    max-width: 800px;
-    margin: 25px auto;
-    padding: 25px;
-    background-color: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 35px;
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(50, 82, 226, 0.08);
+}
+
+.progresso-quiz {
+    margin-bottom: 25px;
+    color: #3252e2;
+    font-weight: bold;
+    text-align: center;
 }
 
 #area-quiz h2 {
+    margin-bottom: 25px;
+    color: #1e3a8a;
+    font-size: 1.4rem;
+    line-height: 1.6;
     overflow-wrap: break-word;
 }
 
 #alternativas {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    margin: 20px 0;
+    gap: 14px;
+    margin: 25px 0;
 }
 
 #alternativas label {
     display: block;
-    padding: 12px;
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
+    padding: 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    background: #f8fafc;
+    color: #334155;
     cursor: pointer;
+    line-height: 1.5;
+    transition: 0.2s;
     overflow-wrap: break-word;
 }
 
-#feedback {
-    overflow-wrap: break-word;
-}
-
-#area-quiz .botao {
-    margin: 5px;
-}
-
-@media (max-width: 600px) {
-    #area-quiz {
-        padding: 18px 14px;
-    }
-
-    #area-quiz .botao {
-        width: 100%;
-        margin: 6px 0;
-    }
+#alternativas label:hover {
+    border-color: #3252e2;
+    background: #eff6ff;
 }
 
 #alternativas label input {
-    margin-right: 8px;
+    margin-right: 10px;
+    accent-color: #3252e2;
 }
 
-/* Botão Sair do menu */
-nav button {
-    padding: 7px 11px;
-    border: none;
-    border-radius: 8px;
-    background-color: #3252e2;
-    color: white;
-    font-size: 1rem;
-    cursor: pointer;
-    font-family: Arial, sans-serif;
+#feedback {
+    margin: 20px 0;
+    font-weight: bold;
+    line-height: 1.6;
+    overflow-wrap: break-word;
 }
 
-nav button:hover {
-    background-color: #030b31;
-}
-
-/* Página de Administração */
-
-body:has(#lista-pendentes) header {
+.botoes-quiz {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    padding: 20px 8%;
-    background-color: #ffffff;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
 }
 
-body:has(#lista-pendentes) header h1 {
-    color: #3252e2;
+.botoes-quiz .botao {
+    min-width: 190px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.botao-secundario {
+    background-color: #64748b;
+}
+
+.botao-secundario:hover {
+    background-color: #475569;
+}
+
+.voltar-desafios {
+    margin-top: 30px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .cabecalho-quiz {
+        padding: 35px 5%;
+    }
+
+    .secao-quiz {
+        padding: 25px 14px 40px;
+    }
+
+    #area-quiz {
+        padding: 22px 16px;
+    }
+
+    .botoes-quiz {
+        flex-direction: column;
+    }
+
+    .botoes-quiz .botao {
+        width: 100%;
+    }
+}
+
+
+/* =====================================
+   PÁGINA DE ADMINISTRAÇÃO 
+===================================== */
+
+.pagina-admin {
+    min-height: 100vh;
+    background-color: #f8fafc;
+}
+
+.conteudo-admin {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 35px 25px 60px;
+}
+
+.cabecalho-admin {
+    margin-bottom: 35px;
+    padding: 40px 30px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #dbeafe, #ede9fe, #fef3c7);
+    text-align: center;
+}
+
+.cabecalho-admin h1 {
+    margin: 18px 0 12px;
+    color: #1e3a8a;
+    font-size: clamp(2rem, 5vw, 2.7rem);
+}
+
+.cabecalho-admin p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #475569;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.secao-admin {
+    margin-bottom: 30px;
+    padding: 28px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.titulo-admin {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.titulo-admin > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background-color: #eff6ff;
     font-size: 1.5rem;
 }
 
-body:has(#lista-pendentes) main {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 40px 8%;
+.titulo-admin h2 {
+    margin-bottom: 4px;
+    color: #1e3a8a;
 }
 
-body:has(#lista-pendentes) main section {
-    margin-bottom: 30px;
-    padding: 25px;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-    background-color: #ffffff;
-}
-
-body:has(#lista-pendentes) main section h2 {
-    margin-bottom: 12px;
-    color: #3252e2;
+.titulo-admin p {
+    color: #64748b;
+    font-size: 0.95rem;
 }
 
 #lista-pendentes,
@@ -553,7 +1019,7 @@ body:has(#lista-pendentes) main section h2 {
 #lista-rejeitados {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    gap: 18px;
     margin-top: 20px;
 }
 
@@ -561,9 +1027,9 @@ body:has(#lista-pendentes) main section h2 {
 #lista-aprovados article,
 #lista-rejeitados article {
     min-width: 0;
-    padding: 20px;
-    border: 1px solid #e5e7eb;
-    border-radius: 10px;
+    padding: 22px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
     background-color: #f8fafc;
 }
 
@@ -571,6 +1037,7 @@ body:has(#lista-pendentes) main section h2 {
 #lista-aprovados article h3,
 #lista-rejeitados article h3 {
     margin-bottom: 10px;
+    color: #1e3a8a;
     overflow-wrap: break-word;
 }
 
@@ -578,6 +1045,7 @@ body:has(#lista-pendentes) main section h2 {
 #lista-aprovados article p,
 #lista-rejeitados article p {
     margin-bottom: 12px;
+    color: #475569;
     overflow-wrap: break-word;
 }
 
@@ -585,28 +1053,28 @@ body:has(#lista-pendentes) main section h2 {
 #lista-aprovados button,
 #lista-rejeitados button {
     margin: 5px;
-    padding: 10px 16px;
+    padding: 11px 16px;
     border: none;
     border-radius: 8px;
     background-color: #3252e2;
     color: white;
+    font-weight: bold;
     cursor: pointer;
 }
 
 #lista-pendentes button:hover,
 #lista-aprovados button:hover,
 #lista-rejeitados button:hover {
-    background-color: #030b31;
+    background-color: #203bb5;
 }
 
 @media (max-width: 768px) {
-    body:has(#lista-pendentes) header {
-        flex-direction: column;
-        padding: 20px 5%;
+    .conteudo-admin {
+        padding: 25px 5% 40px;
     }
 
-    body:has(#lista-pendentes) main {
-        padding: 30px 5%;
+    .secao-admin {
+        padding: 22px;
     }
 
     #lista-pendentes,
@@ -617,8 +1085,16 @@ body:has(#lista-pendentes) main section h2 {
 }
 
 @media (max-width: 480px) {
-    body:has(#lista-pendentes) main section {
+    .cabecalho-admin {
+        padding: 30px 18px;
+    }
+
+    .secao-admin {
         padding: 18px;
+    }
+
+    .titulo-admin {
+        align-items: flex-start;
     }
 
     #lista-pendentes button,

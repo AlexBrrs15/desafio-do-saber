@@ -4,50 +4,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Painel administrativo do Desafio do Saber">
     <title>Administração | Desafio do Saber</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
 
-    <header>
-        <h1>Desafio do Saber</h1>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/admin.js" defer></script>
+</head>
+<body class="pagina-admin">
+
+    <header class="cabecalho">
+        <a class="logo" href="index.html">
+            <span class="logo-icone">📚</span>
+            Desafio do Saber
+        </a>
+
         <nav>
             <a href="index.html">Início</a>
-            <a href="historico.html">Meu histórico</a>
             <button type="button" id="botao-sair">Sair</button>
         </nav>
     </header>
 
-    <main>
-        <section>
-            <h2>Painel Administrativo</h2>
-            <p>Gerencie os desafios cadastrados na plataforma.</p>
+    <main class="conteudo-admin">
+
+        <section class="cabecalho-admin">
+            <span class="etiqueta-inicio">⚙️ Área administrativa</span>
+
+            <h1>Painel Administrativo</h1>
+
+            <p>
+                Gerencie os desafios da plataforma, revise as atividades
+                cadastradas e acompanhe suas situações.
+            </p>
         </section>
 
-        
-<section>
-    <h2>Desafios pendentes</h2>
-    <div id="lista-pendentes">
-        <p>Carregando desafios...</p>
-    </div>
-</section>
+        <section class="secao-admin">
+            <div class="titulo-admin">
+                <span>⏳</span>
+                <div>
+                    <h2>Desafios pendentes</h2>
+                    <p>Atividades que aguardam revisão.</p>
+                </div>
+            </div>
 
-<section>
-    <h2>Desafios aprovados</h2>
-    <div id="lista-aprovados">
-        <p>Carregando desafios...</p>
-    </div>
-</section>
+            <div id="lista-pendentes">
+                <p>Carregando desafios...</p>
+            </div>
+        </section>
 
-<section>
-    <h2>Desafios rejeitados</h2>
-    <div id="lista-rejeitados">
-        <p>Carregando desafios...</p>
-    </div>
-</section>
+        <section class="secao-admin">
+            <div class="titulo-admin">
+                <span>✅</span>
+                <div>
+                    <h2>Desafios aprovados</h2>
+                    <p>Atividades disponíveis para os estudantes.</p>
+                </div>
+            </div>
+
+            <div id="lista-aprovados">
+                <p>Carregando desafios...</p>
+            </div>
+        </section>
+
+        <section class="secao-admin">
+            <div class="titulo-admin">
+                <span>❌</span>
+                <div>
+                    <h2>Desafios rejeitados</h2>
+                    <p>Atividades que não foram aprovadas.</p>
+                </div>
+            </div>
+
+            <div id="lista-rejeitados">
+                <p>Carregando desafios...</p>
+            </div>
+        </section>
 
     </main>
 
-    <script src="js/admin.js"></script>
+    <footer>
+        <p>© 2026 Desafio do Saber — Área administrativa</p>
+    </footer>
+
 </body>
 </html>

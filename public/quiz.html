@@ -4,15 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Responda aos desafios educativos do Desafio do Saber">
     <title>Quiz | Desafio do Saber</title>
 
     <link rel="stylesheet" href="css/style.css">
     <script src="js/quiz.js" defer></script>
 </head>
-<body>
+<body class="pagina-quiz">
 
     <header class="cabecalho">
-        <a class="logo" href="index.html">Desafio do Saber</a>
+        <a class="logo" href="index.html">
+            <span class="logo-icone">📚</span>
+            Desafio do Saber
+        </a>
 
         <nav>
             <a href="index.html">Início</a>
@@ -20,14 +24,20 @@
     </header>
 
     <main>
-        <section class="disciplinas">
+        <section class="cabecalho-quiz">
+            <span class="etiqueta-inicio">🧩 Hora de aprender!</span>
 
             <h1 id="titulo-desafio">Carregando desafio...</h1>
 
             <p id="contexto-desafio"></p>
 
+            <div class="decoracao-quiz">⭐ 📚 🚀</div>
+        </section>
+
+        <section class="secao-quiz">
             <div id="area-quiz">
-                <p id="progresso"></p>
+
+                <p id="progresso" class="progresso-quiz"></p>
 
                 <h2 id="enunciado"></h2>
 
@@ -35,20 +45,28 @@
 
                 <p id="feedback"></p>
 
-                <button id="confirmar" class="botao" type="button">
-                    Confirmar resposta
-                </button>
+                <div class="botoes-quiz">
+                    <button id="confirmar" class="botao" type="button">
+                        Confirmar resposta
+                    </button>
 
-                <button id="proxima" class="botao" type="button" hidden>
-                    Próxima questão
-                </button>
+                    <button id="proxima" class="botao" type="button" hidden>
+                        Próxima questão
+                    </button>
+                </div>
+
             </div>
 
+            <div class="voltar-desafios">
+                <a class="botao botao-secundario" href="index.html#disciplinas">
+                    Voltar ao início
+                </a>
+            </div>
         </section>
     </main>
 
     <footer>
-        <p>&copy; 2026 Desafio do Saber</p>
+        <p>© 2026 Desafio do Saber — Aprender pode ser divertido!</p>
     </footer>
 
 </body>
