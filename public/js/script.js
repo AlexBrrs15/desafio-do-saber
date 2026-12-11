@@ -30,6 +30,23 @@ async function carregarAnosEscolares() {
     }
 }
 
+// Identificar ícone de cada disciplina
+function obterIconeDisciplina(nome) {
+    const disciplina = nome.toLowerCase();
+
+    if (disciplina.includes("matemática")) return "🧮";
+    if (disciplina.includes("português")) return "📚";
+    if (disciplina.includes("língua portuguesa")) return "📚";
+    if (disciplina.includes("ciências")) return "🔬";
+    if (disciplina.includes("história")) return "🏛️";
+    if (disciplina.includes("geografia")) return "🌎";
+    if (disciplina.includes("arte")) return "🎨";
+    if (disciplina.includes("educação física")) return "⚽";
+    if (disciplina.includes("inglês")) return "🌍";
+
+    return "📖";
+}
+
 // Carregar disciplinas do banco de dados
 async function carregarDisciplinas() {
     try {
@@ -46,6 +63,10 @@ async function carregarDisciplinas() {
         disciplinas.forEach((disciplina) => {
             const card = document.createElement("article");
             card.classList.add("card");
+
+            const icone = document.createElement("span");
+            icone.classList.add("icone-disciplina");
+            icone.textContent = obterIconeDisciplina(disciplina.nome);
 
             const titulo = document.createElement("h3");
             titulo.textContent = disciplina.nome;
@@ -65,6 +86,7 @@ async function carregarDisciplinas() {
                     `desafios.html?ano=${anoEscolarId}&disciplina=${disciplina.id}`;
             });
 
+            card.appendChild(icone);
             card.appendChild(titulo);
             card.appendChild(descricao);
             card.appendChild(botao);

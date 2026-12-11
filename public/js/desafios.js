@@ -9,6 +9,11 @@ const parametros = new URLSearchParams(window.location.search);
 const ano = parametros.get("ano");
 const disciplina = parametros.get("disciplina");
 
+// Retornar ícone para o cartão de desafio
+function obterIconeDesafio() {
+    return "🧩";
+}
+
 // Carregar os desafios da API
 async function carregarDesafios() {
     try {
@@ -57,6 +62,10 @@ async function carregarDesafios() {
             const card = document.createElement("article");
             card.classList.add("card");
 
+            const icone = document.createElement("span");
+            icone.classList.add("icone-desafio");
+            icone.textContent = obterIconeDesafio();
+
             const titulo = document.createElement("h3");
             titulo.textContent = desafio.titulo;
 
@@ -73,6 +82,7 @@ async function carregarDesafios() {
                     `quiz.html?desafio=${desafio.id}&ano=${ano}&disciplina=${disciplina}`;
             });
 
+            card.appendChild(icone);
             card.appendChild(titulo);
             card.appendChild(contexto);
             card.appendChild(botao);

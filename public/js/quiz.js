@@ -147,6 +147,11 @@ function mostrarQuestao() {
 
     confirmar.disabled = false;
     feedback.textContent = "";
+    feedback.classList.remove(
+    "feedback-correto",
+    "feedback-incorreto",
+    "feedback-aviso"
+    );
     alternativas.innerHTML = "";
 
     progresso.textContent =
@@ -216,6 +221,16 @@ confirmar.addEventListener("click", async () => {
         feedback.textContent =
             `${resultado.mensagem} ${resultado.explicacao} Pontos: ${resultado.pontos}`;
 
+        feedback.classList.remove(
+            "feedback-correto",
+            "feedback-incorreto",
+            "feedback-aviso"
+        );
+
+        feedback.classList.add(
+            resultado.correta ? "feedback-correto" : "feedback-incorreto"
+        );
+
         // Impedir alteração da resposta após a correção
         document.querySelectorAll('input[name="resposta"]')
             .forEach((radio) => {
@@ -253,8 +268,11 @@ proxima.addEventListener("click", async () => {
 
             const resultado = await finalizarTentativa();
 
-            enunciado.textContent =
-                "Você chegou ao final do desafio!";
+           enunciado.textContent =
+                "🏆 Você chegou ao final do desafio!";
+
+            document.querySelector("#area-quiz")
+                .classList.add("quiz-concluido");
 
             alternativas.innerHTML = "";
             progresso.textContent = "Desafio concluído";

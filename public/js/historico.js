@@ -32,6 +32,7 @@ async function carregarHistorico() {
         } else {
             historico.forEach(item => {
                 const card = document.createElement("article");
+                card.classList.add("card-historico");
 
                 const titulo = document.createElement("h4");
                 titulo.textContent = item.desafio;
@@ -44,10 +45,12 @@ async function carregarHistorico() {
 
                 const pontos = document.createElement("p");
                 pontos.textContent =
-                    `Pontuação: ${item.pontos_obtidos} de ${item.pontuacao}`;
+                    `⭐ Pontuação: ${item.pontos_obtidos} de ${item.pontuacao}`;
 
                 const situacao = document.createElement("p");
-                situacao.textContent = `Situação: ${item.situacao}`;
+                situacao.textContent = item.situacao === "Concluído"
+                    ? "✅ Concluído"
+                    : "⏳ Em andamento";
 
                 situacao.classList.add(
                     item.situacao === "Concluído"

@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="css/style.css">
     <script src="js/admin.js" defer></script>
 </head>
+
 <body class="pagina-admin">
 
     <header class="cabecalho">
@@ -32,12 +33,73 @@
             <h1>Painel Administrativo</h1>
 
             <p>
-                Gerencie os desafios da plataforma, revise as atividades
-                cadastradas e acompanhe suas situações.
+                Cadastre, edite e gerencie desafios e questões
+                da plataforma.
             </p>
         </section>
 
+        <!-- Cadastro e edição de desafios -->
         <section class="secao-admin">
+
+            <div class="titulo-admin">
+                <span>📝</span>
+                <div>
+                    <h2 id="titulo-form-desafio">Cadastrar desafio</h2>
+                    <p>Preencha as informações da atividade.</p>
+                </div>
+            </div>
+
+            <form id="form-desafio">
+
+                <input type="hidden" id="desafio-id">
+
+                <label for="titulo-desafio">Título do desafio</label>
+                <input
+                    type="text"
+                    id="titulo-desafio"
+                    maxlength="200"
+                    required
+                    placeholder="Ex.: A feira da escola"
+                >
+
+                <label for="contexto-desafio">Contexto</label>
+                <textarea
+                    id="contexto-desafio"
+                    rows="5"
+                    required
+                    placeholder="Descreva a situação do desafio."
+                ></textarea>
+
+                <label for="ano-escolar">Ano escolar</label>
+                <select id="ano-escolar" required>
+                    <option value="">Selecione o ano escolar</option>
+                </select>
+
+                <label for="disciplina">Disciplina</label>
+                <select id="disciplina" required>
+                    <option value="">Selecione a disciplina</option>
+                </select>
+
+                <button type="submit" id="botao-salvar-desafio">
+                    Cadastrar desafio
+                </button>
+
+                <button
+                    type="button"
+                    id="cancelar-edicao-desafio"
+                    hidden
+                >
+                    Cancelar edição
+                </button>
+
+                <p id="mensagem-desafio" role="status"></p>
+
+            </form>
+        </section>
+
+        <!-- Desafios pendentes -->
+        <section class="secao-admin">
+
             <div class="titulo-admin">
                 <span>⏳</span>
                 <div>
@@ -49,9 +111,12 @@
             <div id="lista-pendentes">
                 <p>Carregando desafios...</p>
             </div>
+
         </section>
 
+        <!-- Desafios aprovados -->
         <section class="secao-admin">
+
             <div class="titulo-admin">
                 <span>✅</span>
                 <div>
@@ -63,9 +128,12 @@
             <div id="lista-aprovados">
                 <p>Carregando desafios...</p>
             </div>
+
         </section>
 
+        <!-- Desafios rejeitados -->
         <section class="secao-admin">
+
             <div class="titulo-admin">
                 <span>❌</span>
                 <div>
@@ -77,6 +145,119 @@
             <div id="lista-rejeitados">
                 <p>Carregando desafios...</p>
             </div>
+
+        </section>
+
+        <!-- Gerenciamento de questões -->
+        <section class="secao-admin" id="secao-questoes" hidden>
+
+            <div class="titulo-admin">
+                <span>❓</span>
+                <div>
+                    <h2 id="titulo-gerenciar-questoes">
+                        Gerenciar questões
+                    </h2>
+                    <p>
+                        Cadastre e organize as questões deste desafio.
+                    </p>
+                </div>
+            </div>
+
+            <div id="lista-questoes">
+                <p>Selecione um desafio para visualizar suas questões.</p>
+            </div>
+
+            <hr>
+
+            <h3 id="titulo-form-questao">Cadastrar questão</h3>
+
+            <form id="form-questao">
+
+                <input type="hidden" id="questao-id">
+
+                <label for="enunciado-questao">Enunciado</label>
+                <textarea
+                    id="enunciado-questao"
+                    rows="4"
+                    required
+                    placeholder="Digite a pergunta."
+                ></textarea>
+
+                <h4>Alternativas</h4>
+
+                <label for="alternativa-a">Alternativa A</label>
+                <input
+                    type="text"
+                    id="alternativa-a"
+                    required
+                    placeholder="Digite a alternativa A"
+                >
+
+                <label for="alternativa-b">Alternativa B</label>
+                <input
+                    type="text"
+                    id="alternativa-b"
+                    required
+                    placeholder="Digite a alternativa B"
+                >
+
+                <label for="alternativa-c">Alternativa C</label>
+                <input
+                    type="text"
+                    id="alternativa-c"
+                    required
+                    placeholder="Digite a alternativa C"
+                >
+
+                <label for="alternativa-d">Alternativa D</label>
+                <input
+                    type="text"
+                    id="alternativa-d"
+                    required
+                    placeholder="Digite a alternativa D"
+                >
+
+                <label for="resposta-correta">Resposta correta</label>
+                <select id="resposta-correta" required>
+                    <option value="">Selecione a resposta correta</option>
+                    <option value="A">Alternativa A</option>
+                    <option value="B">Alternativa B</option>
+                    <option value="C">Alternativa C</option>
+                    <option value="D">Alternativa D</option>
+                </select>
+
+                <label for="explicacao-questao">Explicação da resposta</label>
+                <textarea
+                    id="explicacao-questao"
+                    rows="3"
+                    placeholder="Explique a resposta correta."
+                ></textarea>
+
+                <label for="ordem-questao">Ordem da questão</label>
+                <input
+                    type="number"
+                    id="ordem-questao"
+                    min="1"
+                    value="1"
+                    required
+                >
+
+                <button type="submit" id="botao-salvar-questao">
+                    Cadastrar questão
+                </button>
+
+                <button
+                    type="button"
+                    id="cancelar-edicao-questao"
+                    hidden
+                >
+                    Cancelar edição
+                </button>
+
+                <p id="mensagem-questao" role="status"></p>
+
+            </form>
+
         </section>
 
     </main>
