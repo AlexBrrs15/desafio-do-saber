@@ -1188,3 +1188,86 @@ body:has(#lista-historico) main h2 {
     text-align: center;
     line-height: 1.6;
 }
+
+
+/* =====================================
+   FORMULÁRIOS DO PAINEL ADMINISTRATIVO
+===================================== */
+
+.pagina-admin form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.pagina-admin form label {
+    margin-top: 8px;
+    color: var(--azul-escuro);
+    font-weight: bold;
+}
+
+.pagina-admin form input:not([type="hidden"]),
+.pagina-admin form textarea,
+.pagina-admin form select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: var(--texto);
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+}
+
+.pagina-admin form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.pagina-admin form input:focus,
+.pagina-admin form textarea:focus,
+.pagina-admin form select:focus {
+    outline: 2px solid #3252e2;
+    border-color: #3252e2;
+}
+
+.pagina-admin form button {
+    width: fit-content;
+    margin-top: 12px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--azul);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.pagina-admin form button:hover {
+    background-color: var(--azul-hover);
+}
+
+.pagina-admin form button[hidden] {
+    display: none;
+}
+
+.pagina-admin form p {
+    margin-top: 8px;
+    color: var(--texto-secundario);
+}
+
+.pagina-admin #form-questao h4 {
+    margin-top: 15px;
+    color: var(--azul-escuro);
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+    .pagina-admin form button {
+        width: 100%;
+    }
+}
