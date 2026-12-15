@@ -1271,3 +1271,56 @@ body:has(#lista-historico) main h2 {
         width: 100%;
     }
 }
+
+/* Botões de gerenciamento de questões */
+#lista-questoes button,
+#botao-finalizar-questoes {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #3252e2;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+/* Efeito ao passar o mouse */
+#lista-questoes button:hover,
+#botao-finalizar-questoes:hover {
+    background: #2440bd;
+    transform: translateY(-2px);
+}
+
+/* Espaçamento entre os botões */
+#lista-questoes .btn-editar-questao,
+#lista-questoes .btn-excluir-questao {
+    margin: 8px 6px 8px 0;
+}
+
+/* Botão excluir */
+#lista-questoes .btn-excluir-questao {
+    background: #dc3545;
+}
+
+#lista-questoes .btn-excluir-questao:hover {
+    background: #b02a37;
+}
+
+/* Botão finalizar */
+#botao-finalizar-questoes {
+    margin-top: 18px;
+    background: #198754;
+}
+
+#botao-finalizar-questoes:hover {
+    background: #146c43;
+}
+
+/* Destaque ao navegar pelo teclado */
+#lista-questoes button:focus-visible,
+#botao-finalizar-questoes:focus-visible {
+    outline: 3px solid #9bb5ff;
+    outline-offset: 3px;
+}

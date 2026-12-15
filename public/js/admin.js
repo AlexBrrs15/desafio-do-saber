@@ -30,6 +30,7 @@ const listaQuestoes = document.querySelector("#lista-questoes");
 const mensagemQuestao = document.querySelector("#mensagem-questao");
 const botaoSalvarQuestao = document.querySelector("#botao-salvar-questao");
 const cancelarEdicaoQuestao = document.querySelector("#cancelar-edicao-questao");
+const botaoFinalizarQuestoes = document.querySelector("#botao-finalizar-questoes");
 
 let desafioSelecionado = null;
 
@@ -629,6 +630,24 @@ function limparFormularioQuestao() {
 cancelarEdicaoQuestao.addEventListener("click", () => {
     limparFormularioQuestao();
     mensagemQuestao.textContent = "";
+});
+
+// Finalizar inclusão de questões
+botaoFinalizarQuestoes.addEventListener("click", () => {
+
+    limparFormularioQuestao();
+
+    mensagemQuestao.textContent = "";
+
+    secaoQuestoes.hidden = true;
+
+    desafioSelecionado = null;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
 });
 
 // Excluir questão
